@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertProductSchema, insertOrderSchema, products, orders } from './schema';
+import { insertProductSchema, insertOrderSchema, products, orders, type InsertOrder } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -60,3 +60,4 @@ export function buildUrl(path: string, params?: Record<string, string | number>)
 export type ProductResponse = z.infer<typeof api.products.get.responses[200]>;
 export type ProductsListResponse = z.infer<typeof api.products.list.responses[200]>;
 export type OrderResponse = z.infer<typeof api.orders.create.responses[201]>;
+export { type InsertOrder };

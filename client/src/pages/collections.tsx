@@ -17,12 +17,12 @@ export default function Collections() {
   
   // Extract unique filters from data - use case-insensitive mapping if needed
   const categories = useMemo(() => 
-    [...new Set(products?.map(p => p.category) || [])].sort(), 
+    Array.from(new Set(products?.map(p => p.category) || [])).sort(), 
     [products]
   );
   
   const metals = useMemo(() => 
-    [...new Set(products?.map(p => p.metalType) || [])].sort(), 
+    Array.from(new Set(products?.map(p => p.metalType) || [])).sort(), 
     [products]
   );
 
