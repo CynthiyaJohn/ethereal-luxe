@@ -15,14 +15,14 @@ export default function Collections() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedMetals, setSelectedMetals] = useState<string[]>([]);
   
-  // Extract unique filters from data
+  // Extract unique filters from data - use case-insensitive mapping if needed
   const categories = useMemo(() => 
-    [...new Set(products?.map(p => p.category) || [])], 
+    [...new Set(products?.map(p => p.category) || [])].sort(), 
     [products]
   );
   
   const metals = useMemo(() => 
-    [...new Set(products?.map(p => p.metalType) || [])], 
+    [...new Set(products?.map(p => p.metalType) || [])].sort(), 
     [products]
   );
 
